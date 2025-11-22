@@ -1,0 +1,28 @@
+{
+  "validation": {
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "f1_weighted": 1.0,
+    "confusion_matrix": [
+      [
+        1
+      ]
+    ],
+    "class_names": [
+      "khaen_single_note"
+    ]
+  },
+  "test": {
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "f1_weighted": 1.0,
+    "confusion_matrix": [
+      [
+        1
+      ]
+    ],
+    "class_names": [
+      "khaen_single_note"
+    ]
+  }
+}

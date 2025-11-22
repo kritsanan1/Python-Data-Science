@@ -1,1 +1,6 @@
-
+audio_path,feature_path,instrument,technique,performer,location,cultural_context,tempo
+dataset/khaen/single_note/2_metadata.wav,dataset/processed_features/2_features.npz,khaen,single_note,Field Recording 1,"Isan Region, Thailand",Authentic field recording,Variable
+dataset/khaen/single_note/3_metadata.wav,dataset/processed_features/3_features.npz,khaen,single_note,Field Recording 2,"Isan Region, Thailand",Authentic field recording,Variable
+dataset/khaen/single_note/1_metadata.wav,dataset/processed_features/1_features.npz,khaen,single_note,Field Recording 3,"Isan Region, Thailand",Authentic field recording,Variable
+dataset/khaen/single_note/4_metadata.wav,dataset/processed_features/4_features.npz,khaen,single_note,Field Recording 4,"Isan Region, Thailand",Authentic field recording,Variable
+dataset/khaen/single_note/5_metadata.wav,dataset/processed_features/5_features.npz,khaen,single_note,Field Recording 5,"Isan Region, Thailand",Authentic field recording,Variable
