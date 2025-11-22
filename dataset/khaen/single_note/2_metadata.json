@@ -1,0 +1,18 @@
+{
+  "instrument": "khaen",
+  "technique": "single_note",
+  "performer": "Field Recording 1",
+  "recording_date": "2025-11-22",
+  "location": "Isan Region, Thailand",
+  "key": "Traditional scale",
+  "tempo": "Variable",
+  "cultural_context": "Authentic field recording",
+  "created_at": "2025-11-22T10:29:06.368332",
+  "sample_rate": 44100,
+  "bit_depth": 24,
+  "consent_obtained": true,
+  "license": "Research Use Only - Cultural Heritage",
+  "source": "Real recording",
+  "original_filename": "2.wav",
+  "recording_type": "field"
+}
