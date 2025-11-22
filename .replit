@@ -15,9 +15,5 @@ requiredFiles = [".replit", "replit.nix"]
 run = ["python3", "main.py"]
 deploymentTarget = "cloudrun"
 
-[[ports]]
-localPort = 5900
-externalPort = 80
-
 [agent]
 expertMode = true
