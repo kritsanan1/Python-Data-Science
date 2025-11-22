@@ -93,5 +93,10 @@ def generate_test_dataset():
     print(f"  Total files: 24 (12 Phin + 12 Khaen)")
 
 
+def generate_test_samples():
+    """Generate test samples for pipeline testing"""
+    generate_test_dataset()
+
+
 if __name__ == "__main__":
     generate_test_dataset()
