@@ -45,9 +45,11 @@ def process_real_recordings():
 
     # Check if there are any audio files to process
     audio_dirs = [
+        Path("test_audio"),  # Generated test data
+        Path("attached_assets/extracted/raw_audio"),  # Extracted real recordings
         Path("attached_assets/raw_audio"),
         Path("attached_assets/synthetic_audio"),
-        Path("attached_assets")
+        Path("attached_assets")  # Fallback to check attached_assets directly
     ]
 
     found_audio = False

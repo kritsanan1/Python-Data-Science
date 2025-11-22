@@ -7,19 +7,31 @@ from pathlib import Path
 from dataset_manager import IsanInstrumentDataset
 import re
 
-def detect_instrument_and_technique(filename: str):
+def detect_instrument_and_technique(filename: str, parent_folder: str = ""):
     """
-    Detect instrument and technique from filename
+    Detect instrument and technique from filename and folder structure
     Returns: (instrument, technique) or (None, None) if not detected
     """
     filename_lower = filename.lower()
+    parent_lower = parent_folder.lower()
 
-    # Instrument detection
+    # Instrument detection from filename
     instrument = None
     if 'phin' in filename_lower or 'พิณ' in filename_lower:
         instrument = 'phin'
     elif 'khaen' in filename_lower or 'แคน' in filename_lower or 'khene' in filename_lower:
         instrument = 'khaen'
+    
+    # Detect from ethnic group folders (common in field recordings)
+    # Phuthai, Toei, Lao groups commonly use Khaen
+    # Some use Phin as well - default to khaen for these folders
+    if not instrument:
+        if any(group in parent_lower for group in ['phuthai', 'lao', 'khmer', 'toei']):
+            # These groups use both, but khaen is more common
+            # Default to khaen unless filename suggests otherwise
+            instrument = 'khaen'
+        elif 'kaleang' in parent_lower:
+            instrument = 'phin'  # Kaleang more associated with stringed instruments
 
     if not instrument:
         return None, None
@@ -90,7 +102,8 @@ def process_real_recordings(audio_dir: str = "attached_assets"):
         print(f"[{i}/{len(audio_files)}] {audio_file.name}")
 
         # Detect instrument and technique
-        instrument, technique = detect_instrument_and_technique(audio_file.name)
+        parent_folder = audio_file.parent.name
+        instrument, technique = detect_instrument_and_technique(audio_file.name, parent_folder)
 
         if not instrument or not technique:
             print(f"  ⚠ Could not detect instrument/technique, skipping")
@@ -286,7 +299,8 @@ def process_recordings():
     for i, audio_file in enumerate(all_audio_files, 1):
         print(f"[{i}/{len(all_audio_files)}] {audio_file.name}")
 
-        instrument, technique = detect_instrument_and_technique(audio_file.name)
+        parent_folder = audio_file.parent.name
+        instrument, technique = detect_instrument_and_technique(audio_file.name, parent_folder)
 
         if not instrument or not technique:
             print(f"  ⚠ Could not detect instrument/technique, skipping")
