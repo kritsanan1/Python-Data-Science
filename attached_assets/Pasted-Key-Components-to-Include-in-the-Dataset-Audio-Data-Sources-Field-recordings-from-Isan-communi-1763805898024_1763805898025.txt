@@ -1,0 +1,87 @@
+Key Components to Include in the Dataset
+Audio Data
+
+Sources:
+Field recordings from Isan communities (with explicit consent).
+Collaborations with master musicians for studio-quality recordings.
+Public domain archives (e.g., Thai National Radio, Internet Archive).
+Specifications:
+Sample rate: 44.1 kHz, 24-bit depth.
+Include solo performances and ensemble contexts.
+Annotations
+
+Low-Level Features:
+Pitch, timbre, tempo, and spectral characteristics (use librosa or Praat).
+Onset detection for Phin plucking patterns and Khaen breath dynamics.
+High-Level Metadata:
+Instrument type (Phin/Khaen).
+Playing technique (e.g., Phin: "fast plucking," "legato"; Khaen: "single-note," "harmonic overblow").
+Cultural context (e.g., Lao/Isan folk songs, religious rituals).
+Metadata Schema
+
+{
+  "instrument": "phin",
+  "technique": "fast plucking",
+  "performer": "Master Somchai Isan",
+  "recording_date": "2025-11-20",
+  "location": "Sakon Nakhon",
+  "key": "Isan pentatonic scale",
+  "tempo": "♩=80",
+  "cultural_context": "Lam Vang folk song"
+}
+Dataset Structure
+
+/dataset
+├── /phin
+│   ├── /fast_plucking
+│   │   ├── recording_1.wav (metadata.json)
+│   │   └── transcription.txt
+│   └── /legato
+├── /khaen
+│   ├── /single_note
+│   └── /harmonic_overblow
+└── /metadata
+    └── dataset_description.md
+Technical Implementation
+Tools & Libraries
+
+Audio Processing: librosa, pyAudioAnalysis, Praat.
+Annotation: Audacity, ELAN, or custom Python scripts.
+MLOps:
+Version control: DVC or MLflow.
+Storage: AWS S3 or Google Cloud Storage (encrypted).
+Data splitting: 70% train, 15% validation, 15% test.
+Code Snippet Example
+
+import librosa
+import numpy as np
+
+# Extract spectral features for Phin/Khaen
+def extract_features(file_path):
+    y, sr = librosa.load(file_path, sr=44100)
+    mfccs = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=13)
+    chroma = librosa.feature.chroma_stft(y=y, sr=sr)
+    return np.concatenate([np.mean(mfccs, axis=1), np.mean(chroma, axis=1)])
+Ethical & Cultural Considerations
+Permissions:
+Obtain informed consent from performers and communities.
+Credit cultural origins in metadata.
+Bias Mitigation:
+Include diverse regional styles (e.g., Northeastern Thailand, Lao PDR).
+Avoid over-representation of a single tradition.
+Evaluation Metrics
+Model Performance:
+Accuracy in classifying techniques (e.g., Phin plucking vs. Khaen overblow).
+F1-score for rare techniques (e.g., Khaen harmonics).
+Human-in-the-Loop:
+Validate annotations with Isan music experts.
+Deliverables
+A labeled dataset with audio files, metadata, and transcriptions.
+Documentation for reproducibility (e.g., dataset_description.md).
+Example code for feature extraction and model training.
+Prompt Usage:
+Use this template to generate a step-by-step plan, code, or documentation for your project. For example:
+
+"Generate a Python script to extract MFCCs and chroma features from Phin recordings using the dataset structure above."
+
+Let me know if you need further refinements! 🎶
