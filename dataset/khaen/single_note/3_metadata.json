@@ -12,7 +12,9 @@
   "bit_depth": 24,
   "consent_obtained": true,
   "license": "Research Use Only - Cultural Heritage",
-  "source": "Real recording",
+  "source": "Synthetic test data",
   "original_filename": "3.wav",
-  "recording_type": "field"
+  "recording_type": "field",
+  "audio_source_path": "test_audio/khaen_single_note_3.wav",
+  "data_quality": "synthetic"
 }

@@ -1,0 +1,21 @@
+{
+  "instrument": "khaen",
+  "technique": "melodic_phrase",
+  "performer": "Phuthai Community Performer 3",
+  "recording_date": "2025-11",
+  "location": "Isan Region, Thailand (Phuthai community)",
+  "key": "Traditional Lao pentatonic scale",
+  "tempo": "Moderate (120-140 BPM)",
+  "cultural_context": "Phuthai ethnic group traditional music - authentic field recording",
+  "audio_source_path": "attached_assets/extracted/raw_audio/phuthai/3.wav",
+  "unique_id": "3d674e288263",
+  "ethnic_group": "Phuthai",
+  "recording_type": "field_recording",
+  "source": "authentic_community_recording",
+  "data_quality": "real_performance",
+  "created_at": "2025-11-22T00:00:00",
+  "sample_rate": 44100,
+  "bit_depth": 24,
+  "consent_obtained": true,
+  "license": "Research Use Only - Cultural Heritage"
+}

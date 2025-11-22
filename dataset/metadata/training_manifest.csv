@@ -1,6 +1,11 @@
-audio_path,feature_path,instrument,technique,performer,location,cultural_context,tempo
-dataset/khaen/single_note/2_metadata.wav,dataset/processed_features/2_features.npz,khaen,single_note,Field Recording 1,"Isan Region, Thailand",Authentic field recording,Variable
-dataset/khaen/single_note/3_metadata.wav,dataset/processed_features/3_features.npz,khaen,single_note,Field Recording 2,"Isan Region, Thailand",Authentic field recording,Variable
-dataset/khaen/single_note/1_metadata.wav,dataset/processed_features/1_features.npz,khaen,single_note,Field Recording 3,"Isan Region, Thailand",Authentic field recording,Variable
-dataset/khaen/single_note/4_metadata.wav,dataset/processed_features/4_features.npz,khaen,single_note,Field Recording 4,"Isan Region, Thailand",Authentic field recording,Variable
-dataset/khaen/single_note/5_metadata.wav,dataset/processed_features/5_features.npz,khaen,single_note,Field Recording 5,"Isan Region, Thailand",Authentic field recording,Variable
+audio_path,feature_path,instrument,technique,performer,location,cultural_context,tempo,unique_id,ethnic_group
+test_audio/khaen_single_note_2.wav,dataset/processed_features/2_features.npz,khaen,single_note,Field Recording 1,"Isan Region, Thailand",Authentic field recording,Variable,2,N/A
+test_audio/khaen_single_note_3.wav,dataset/processed_features/3_features.npz,khaen,single_note,Field Recording 2,"Isan Region, Thailand",Authentic field recording,Variable,3,N/A
+test_audio/khaen_single_note_1.wav,dataset/processed_features/1_features.npz,khaen,single_note,Field Recording 3,"Isan Region, Thailand",Authentic field recording,Variable,1,N/A
+test_audio/khaen_single_note_1.wav,dataset/processed_features/4_features.npz,khaen,single_note,Field Recording 4,"Isan Region, Thailand",Authentic field recording,Variable,4,N/A
+test_audio/khaen_single_note_2.wav,dataset/processed_features/5_features.npz,khaen,single_note,Field Recording 5,"Isan Region, Thailand",Authentic field recording,Variable,5,N/A
+attached_assets/extracted/raw_audio/phuthai/1.wav,dataset/processed_features/fb6d02e2ac78_features.npz,khaen,melodic_phrase,Phuthai Community Performer 1,"Isan Region, Thailand (Phuthai community)",Phuthai ethnic group traditional music - authentic field recording,Moderate (120-140 BPM),fb6d02e2ac78,Phuthai
+attached_assets/extracted/raw_audio/phuthai/2.wav,dataset/processed_features/7f70cd20262f_features.npz,khaen,melodic_phrase,Phuthai Community Performer 2,"Isan Region, Thailand (Phuthai community)",Phuthai ethnic group traditional music - authentic field recording,Moderate (120-140 BPM),7f70cd20262f,Phuthai
+attached_assets/extracted/raw_audio/phuthai/3.wav,dataset/processed_features/3d674e288263_features.npz,khaen,melodic_phrase,Phuthai Community Performer 3,"Isan Region, Thailand (Phuthai community)",Phuthai ethnic group traditional music - authentic field recording,Moderate (120-140 BPM),3d674e288263,Phuthai
+attached_assets/extracted/raw_audio/phuthai/4.wav,dataset/processed_features/10207ebd8d69_features.npz,khaen,melodic_phrase,Phuthai Community Performer 4,"Isan Region, Thailand (Phuthai community)",Phuthai ethnic group traditional music - authentic field recording,Moderate (120-140 BPM),10207ebd8d69,Phuthai
+attached_assets/extracted/raw_audio/toei/5.wav,dataset/processed_features/cca3f60f23cd_features.npz,khaen,melodic_phrase,Toei Community Performer 1,"Isan Region, Thailand (Toei community)",Toei ethnic group traditional music - authentic field recording,Moderate (120-140 BPM),cca3f60f23cd,Toei

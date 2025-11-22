@@ -332,8 +332,9 @@ For questions, corrections, or to contribute recordings:
                     with open(metadata_file, 'r') as f:
                         metadata = json.load(f)
                     
-                    audio_file = metadata_file.with_suffix('.wav')
-                    feature_file = self.base_path / "processed_features" / f"{metadata_file.stem.replace('_metadata', '')}_features.npz"
+                    unique_id = metadata_file.stem.replace('_metadata', '')
+                    audio_file = metadata.get('audio_source_path', str(metadata_file.with_suffix('.wav')))
+                    feature_file = self.base_path / "processed_features" / f"{unique_id}_features.npz"
                     
                     records.append({
                         'audio_path': str(audio_file),
@@ -343,7 +344,9 @@ For questions, corrections, or to contribute recordings:
                         'performer': metadata['performer'],
                         'location': metadata['location'],
                         'cultural_context': metadata['cultural_context'],
-                        'tempo': metadata['tempo']
+                        'tempo': metadata['tempo'],
+                        'unique_id': unique_id,
+                        'ethnic_group': metadata.get('ethnic_group', 'N/A')
                     })
         
         df = pd.DataFrame(records)

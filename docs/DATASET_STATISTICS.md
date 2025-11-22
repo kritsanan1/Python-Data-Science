@@ -3,25 +3,17 @@
 
 ## Current Status
 
-**Last Updated**: 2025-11-22
+**Last Updated**: 2025-11-22 (Updated with Real Data)
 
 ### Overview
 ```
-Total Recordings: 29 (projected)
-├── Synthetic Test Data: 24
-│   ├── Phin: 12 samples
-│   │   ├── Fast Plucking: 3
-│   │   ├── Legato: 3
-│   │   ├── Vibrato: 3
-│   │   └── Harmonic Plucking: 3
-│   └── Khaen: 12 samples
-│       ├── Single Note: 3
-│       ├── Harmonic Overblow: 3
-│       ├── Drone: 3
-│       └── Melodic Phrase: 3
-└── Real Recordings: 5
-    ├── Phuthai (Khaen): 4
-    └── Toei: 1
+Total Recordings: 10 (ACTUAL)
+├── Synthetic Test Data: 5 entries (3 unique WAVs, 2 reused)
+│   └── Khaen: 5 entries
+│       └── Single Note: 5 (for pipeline testing)
+└── Real Recordings: 5 ✅
+    ├── Phuthai (Khaen Melodic Phrase): 4
+    └── Toei (Khaen Melodic Phrase): 1
 ```
 
 ---
@@ -30,9 +22,9 @@ Total Recordings: 29 (projected)
 
 | Instrument | Recordings | Percentage |
 |------------|------------|------------|
-| Phin       | 12         | 41.4%      |
-| Khaen      | 17         | 58.6%      |
-| **Total**  | **29**     | **100%**   |
+| Khaen      | 10 entries (8 unique) | 100%       |
+| Phin       | 0          | 0%         |
+| **Total**  | **10 entries (8 unique)** | **100%** |
 
 ---
 
@@ -40,22 +32,20 @@ Total Recordings: 29 (projected)
 
 ### Phin Techniques
 
-| Technique           | Samples | Duration (avg) |
-|---------------------|---------|----------------|
-| Fast Plucking       | 3       | ~3 sec         |
-| Legato              | 3       | ~3 sec         |
-| Vibrato             | 3       | ~3 sec         |
-| Harmonic Plucking   | 3       | ~3 sec         |
+| Technique           | Samples | Status          |
+|---------------------|---------|-----------------|
+| Fast Plucking       | 0       | Pending         |
+| Legato              | 0       | Pending         |
+| Vibrato             | 0       | Pending         |
+| Harmonic Plucking   | 0       | Pending         |
 
 ### Khaen Techniques
 
-| Technique           | Samples | Duration (avg) |
-|---------------------|---------|----------------|
-| Single Note         | 3       | ~3 sec         |
-| Harmonic Overblow   | 3       | ~3 sec         |
-| Drone               | 3       | ~3 sec         |
-| Melodic Phrase      | 3       | ~3 sec         |
-| Real Recordings     | 5       | Varies         |
+| Technique           | Samples | Duration (avg)   | Type        |
+|---------------------|---------|------------------|-------------|
+| Single Note         | 5 entries (3 unique) | ~3 sec | Synthetic (test) |
+| Melodic Phrase      | 5       | 74-164 sec       | Real (Authentic) |
+| **Total**           | **10 entries (8 unique)** | **Varies** |             |
 
 ---
 
@@ -67,15 +57,18 @@ Total Recordings: 29 (projected)
 - **Format**: WAV
 - **Channels**: Mono
 - **Duration**: ~3 seconds each
-- **Total Duration**: ~72 seconds (24 samples)
+- **Total Duration**: ~9 seconds (3 unique WAVs, reused for 5 manifest entries for pipeline testing)
 
-### Real Recordings
-- **Sample Rate**: Varies (likely 44.1kHz or 48kHz)
-- **Format**: WAV
-- **Source**: Field/studio recordings from ethnic groups
+### Real Recordings (Authentic Field Recordings)
+- **Sample Rate**: 22,050 Hz (original recordings)
+- **Bit Depth**: 16-bit PCM
+- **Format**: WAV (mono)
+- **Source**: Authentic field recordings from ethnic groups
+- **Duration**: 74-164 seconds (substantial recordings)
 - **Ethnic Groups Represented**:
-  - Phuthai (4 recordings - all Khaen)
-  - Toei (1 recording)
+  - Phuthai (4 recordings - all Khaen Melodic Phrase)
+  - Toei (1 recording - Khaen Melodic Phrase)
+- **Cultural Significance**: Traditional Isan/Lao music from authentic performers
 
 ---
 
@@ -106,13 +99,13 @@ Total Recordings: 29 (projected)
 
 ## Data Splits (Recommended)
 
-For model training with 29 samples:
+For model training with 10 samples:
 
 | Split      | Percentage | Samples | Purpose           |
 |------------|------------|---------|-------------------|
-| Training   | 70%        | 20      | Model training    |
-| Validation | 15%        | 4       | Hyperparameter    |
-| Test       | 15%        | 5       | Final evaluation  |
+| Training   | 70%        | 7       | Model training    |
+| Validation | 15%        | 1-2     | Hyperparameter    |
+| Test       | 15%        | 1-2     | Final evaluation  |
 
 ---
 
@@ -122,7 +115,7 @@ For model training with 29 samples:
 | Region/Ethnic Group | Recordings | Instrument |
 |---------------------|------------|------------|
 | Phuthai             | 4          | Khaen      |
-| Toei                | 1          | TBD        |
+| Toei                | 1          | Khaen      |
 
 *More regional diversity needed for robust model*
 
@@ -133,8 +126,8 @@ For model training with 29 samples:
 ### Synthetic Data
 - **Quality**: High (programmatically generated)
 - **Consistency**: Uniform duration and format
-- **Diversity**: Limited (8 technique types × 3 samples)
-- **Realism**: Low (synthetic approximations)
+- **Diversity**: Very limited (1 technique type, 3 unique WAVs reused as 5 entries)
+- **Realism**: Low (synthetic approximations for pipeline testing only)
 
 ### Real Recordings
 - **Quality**: Variable (field/studio)
@@ -146,14 +139,14 @@ For model training with 29 samples:
 
 ## Model Performance (Expected)
 
-With current 29 samples:
+With current 10 samples:
 
 | Metric           | Expected Range | Notes                        |
 |------------------|----------------|------------------------------|
-| Training Acc     | 70-85%         | Small dataset, may overfit   |
-| Validation Acc   | 60-75%         | High variance expected       |
-| Test Acc         | 55-70%         | Limited generalization       |
-| F1-Score         | 0.55-0.70      | Class imbalance              |
+| Training Acc     | 60-80%         | Very small dataset, will overfit |
+| Validation Acc   | 50-70%         | High variance expected       |
+| Test Acc         | 50-65%         | Very limited generalization  |
+| F1-Score         | 0.50-0.65      | Small sample size            |
 
 **Recommendation**: Collect 100+ real recordings for production use
 
@@ -165,9 +158,10 @@ With current 29 samples:
 
 | Category              | Current | Target | Progress |
 |-----------------------|---------|--------|----------|
-| Total Recordings      | 29      | 200+   | 14.5%    |
-| Phin Recordings       | 12      | 100    | 12%      |
-| Khaen Recordings      | 17      | 100    | 17%      |
+| Total Recordings      | 10      | 200+   | 5.0%     |
+| Phin Recordings       | 0       | 100    | 0%       |
+| Khaen Recordings      | 10      | 100    | 10%      |
+| Real Recordings       | 5       | 100+   | 5%       |
 | Regional Diversity    | 2       | 10+    | 20%      |
 | Professional Perf.    | 0       | 50+    | 0%       |
 
@@ -191,7 +185,7 @@ To expand the dataset artificially:
 - Speed perturbation
 - Reverb simulation
 
-**Potential Expansion**: 29 → 150+ samples with augmentation
+**Potential Expansion**: 10 → 50+ samples with augmentation
 
 ---
 
@@ -235,9 +229,9 @@ To expand the dataset artificially:
 ### Timeline
 
 ```
-Nov 2025:    29 samples (baseline)
-Dec 2025:    50+ samples (target)
-Jan 2026:    75+ samples
+Nov 2025:    10 samples (5 real + 5 synthetic)
+Dec 2025:    30+ samples (target)
+Jan 2026:    50+ samples
 Mar 2026:    100+ samples
 Jun 2026:    150+ samples
 Dec 2026:    200+ samples (production-ready)
@@ -262,8 +256,8 @@ Dec 2026:    200+ samples (production-ready)
 
 | Version | Date       | Samples | Changes                    |
 |---------|------------|---------|----------------------------|
-| 0.1     | 2025-11-22 | 29      | Initial dataset creation   |
-| 0.2     | TBD        | 50+     | Added real recordings      |
+| 0.1     | 2025-11-22 | 10      | Initial dataset creation with 5 real recordings from Phuthai and Toei ethnic groups |
+| 0.2     | TBD        | 30+     | Expand real recordings     |
 
 ---
 
